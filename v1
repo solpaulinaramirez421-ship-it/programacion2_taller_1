@@ -1,0 +1,23 @@
+#CONSULTORIO ODONTOLOGICO VERSION 1
+
+#Inputs
+print("Ingrese el nombre del cliente:")
+nombre = input()
+print("Ingrese la cedula:")
+cedula =input()
+
+print("Tipo de cliente (Particular, EPS, Prepagada): ")
+tipo_cliente = input()
+print("Tipo de atencion (Limpieza,Calzas, Extraccion): ")
+
+#PRECIOS
+valor_cita=80000
+valor_atencion=60000
+
+print("Ingrese la cantidad:")
+cantidad =int(input())
+
+pago_total= valor_cita + (valor_atencion * cantidad)
+
+#CALCULO Y OUTPUT
+print(f"El cliente {nombre} debe de pagar: {pago_total=}")

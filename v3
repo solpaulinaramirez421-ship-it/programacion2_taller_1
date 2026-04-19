@@ -1,0 +1,108 @@
+# CONSULTORIO ODONTOLOGICO VERSION FINAL 
+# TABLA DE VALORES
+valor_cita = {"Particular": 80000, "EPS": 5000, "Prepagada": 30000}
+
+valor_atencion = {
+    "Particular": {"Limpieza": 60000, "Calzas": 80000, "Extraccion": 100000, "Diagnostico": 50000},
+    "EPS": {"Limpieza": 0, "Calzas": 40000, "Extraccion": 40000, "Diagnostico": 0},
+    "Prepagada": {"Limpieza": 0, "Calzas": 10000, "Extraccion": 10000, "Diagnostico": 0}
+}
+
+lista_clientes = []
+ejecutar = True
+
+while ejecutar:
+    print("\n" + "="*40)
+    print("Sistema de valores odontologicos")
+    print("="*40)
+
+    #VALIDACIÓN DEL NOMBRE
+    while True:
+        nombre = input("Nombre del cliente: ").strip()
+        if nombre == "":
+            print("ERROR: El nombre no puede ser vacio")
+        else:
+            break
+
+    #DATOS BÁSICOS
+    cedula = input("Cédula: ").strip()
+    
+    while True:
+        telefono = input("Teléfono de contacto: ").strip()
+        if telefono.isdigit() and len(telefono) >= 7:
+            break
+        else:
+            print("ERROR: Ingrese un número de teléfono válido")
+
+    fecha = input("Fecha de la cita (DD/MM/AAAA): ").strip()
+
+    #TIPO DE CLIENTE
+    while True:
+        tipo_cliente = input("Tipo de cliente (Particular / EPS / Prepagada): ").strip().capitalize()
+        if tipo_cliente in valor_cita:
+            break
+        else:
+            print(f"ERROR: '{tipo_cliente}' no es válido")
+
+    #PRIORIDAD DE ATENCIÓN
+    while True:
+        prioridad = input("Prioridad (Normal / Urgente): ").strip().capitalize()
+        if prioridad in ["Normal", "Urgente"]:
+            break
+        else:
+            print("ERROR: Ingrese 'Normal' o 'Urgente'")
+
+    #TIPO DE ATENCIÓN
+    while True:
+        tipo_atencion = input("Tipo de atención (Limpieza / Calzas / Extraccion / Diagnostico): ").strip().capitalize()
+        if tipo_atencion in ["Limpieza", "Calzas", "Extraccion", "Diagnostico"]:
+            break
+        else:
+            print("ERROR: Servicio no válido")
+
+    #CANTIDAD
+    while True:
+        cantidad_input = input("Cantidad de procedimientos: ").strip()
+        if cantidad_input.isdigit() and int(cantidad_input) > 0:
+            cantidad = int(cantidad_input)
+            break
+        else:
+            print("ERROR: Ingrese un número positivo")
+
+    #CÁLCULO DE VALORES
+    v_base = valor_cita[tipo_cliente]
+    v_serv = valor_atencion[tipo_cliente][tipo_atencion]
+    valor_total = v_base + (v_serv * cantidad)
+
+    #GUARDAR EL ARREGLO
+    lista_clientes.append({
+        "nombre": nombre,
+        "telefono": telefono,
+        "fecha": fecha,
+        "prioridad": prioridad,
+        "atencion": tipo_atencion,
+        "valor_final": valor_total
+    })
+
+    print(f"\n--> ¡Registro exitoso!")
+    print(f"Total a pagar: ${valor_total}")
+
+    if input("\n¿Desea registrar otra cita? (si/no): ").lower().strip() != "si":
+        ejecutar = False
+
+#REPORTE FINAL
+if lista_clientes:
+    print("\n" + "*"*50)
+    print("         REPORTE DE CITAS RECAUDADAS")
+    print("*"*50)
+    
+#ORDENAR DE MAYOR A MENOR 
+    lista_ordenada = sorted(lista_clientes, key=lambda x: x['valor_final'], reverse=True)
+    
+    for cli in lista_ordenada:
+        print(f"CLIENTE: {cli['nombre']} | TEL: {cli['telefono']}")
+        print(f"FECHA: {cli['fecha']} | PRIORIDAD: {cli['prioridad']}")
+        print(f"SERVICIO: {cli['atencion']} | TOTAL: ${cli['valor_final']}")
+        print("-" * 50)
+else:
+    print("\nNo se registraron datos.")    

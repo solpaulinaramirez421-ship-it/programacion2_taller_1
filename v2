@@ -1,0 +1,24 @@
+#CONSULTORIO ODONTOLOGICO 2
+#OUTPUT
+print("Ingrese el nombre del cliente: ")
+nombre = input ()
+
+if nombre =="": #solucion al BUG 1
+    print("ERROR: El nombre del cliente no puede ser vacio")
+else:
+    print("Ingrese el valor de la cita:")
+    valor_cita = input()
+
+    if valor_cita == "": #solucion al BUG 2
+        print("ERROR: el valor no puede ser vacio")
+    else:
+        valor_cita = float(valor_cita)
+        if valor_cita < 0: #solucion al BUG nevativo
+            print("ERROR: El precio no puede ser negativo")
+        else:
+            print("Ingrese el valor de la atencion:")
+            valor_atencion = float(input())
+
+        #CALCULO FINAL
+        total = valor_cita + valor_atencion
+        print(f"Total a pagar por {nombre}: {total}")
